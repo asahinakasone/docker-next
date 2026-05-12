@@ -2,13 +2,51 @@ version: "3.9"
 
 services:
   app:
-    build: .
-    container_name: node-tutorial
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: next-app
+
     ports:
       - "80:3000"
+
     volumes:
       - .:/app
       - /app/node_modules
+
     environment:
-      - NODE_ENV=development
-    command: npm run dev
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: sample
+      DB_USERNAME: user
+      DB_PASSWORD: password
+
+    depends_on:
+      - db
+
+    tty: true
+
+    command: sh -c "npm install && npm run dev"
+
+  db:
+    image: mysql:8.0
+
+    container_name: next-mysql
+
+    ports:
+      - "3306:3306"
+
+    environment:
+      MYSQL_DATABASE: sample
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: root
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:

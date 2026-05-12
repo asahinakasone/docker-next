@@ -1,15 +1,16 @@
 {
- "name": "node-docker-tutorial",
- "version": "1.0.0",
- "main": "src/index.js",
- "scripts": {
-  "start": "node src/index.js",
-  "dev": "nodemon src/index.js"
- },
- "dependencies": {
-  "express": "^4.18.2"
- },
- "devDependencies": {
-  "nodemon": "^3.0.0"
- }
+  "name": "next-docker-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "mysql2": "^3.15.2",
+    "next": "14.2.30",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
 }
